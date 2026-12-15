@@ -1,16 +1,69 @@
-from .bulk_adapters import normalize_col, paginate_offset, paginate_openfema
+from .bulk_adapters import (
+    fetch_census_bps,
+    fetch_csv_or_csvgz,
+    fetch_epa_tri_facilities,
+    fetch_fdic_institutions,
+    fetch_nrc_operating_units,
+    fetch_openfema_rows,
+    fetch_socrata_rows,
+    normalize_col,
+    paginate_offset,
+    paginate_openfema,
+)
+from .http_client import HttpResponse, TelemetryHttpClient
 from .registry import CollectorRegistry, CollectorSpec
-from .spines import parse_bis_csv_rows
-from .storage import archive_raw_bytes, sanitize_compliance_rows, write_records_jsonl
+from .spines import (
+    build_default_registry,
+    collect_bis_macro,
+    collect_eurostat_wb,
+    collect_nasa_ag_climate,
+    collect_openfema_disasters,
+    collect_portwatch_maritime,
+    parse_bis_csv_rows,
+    parse_eurostat_jsonstat,
+    period_to_iso_date,
+)
+from .storage import (
+    FORBIDDEN_PII_COLUMNS,
+    archive_raw_bytes,
+    resolve_duckdb_bin,
+    sanitize_compliance_rows,
+    utc_iso,
+    write_manifest_and_audit,
+    write_parquet_deduped,
+    write_records_jsonl,
+)
 
 __all__ = [
+    "FORBIDDEN_PII_COLUMNS",
     "CollectorRegistry",
     "CollectorSpec",
+    "HttpResponse",
+    "TelemetryHttpClient",
     "archive_raw_bytes",
+    "build_default_registry",
+    "collect_bis_macro",
+    "collect_eurostat_wb",
+    "collect_nasa_ag_climate",
+    "collect_openfema_disasters",
+    "collect_portwatch_maritime",
+    "fetch_census_bps",
+    "fetch_csv_or_csvgz",
+    "fetch_epa_tri_facilities",
+    "fetch_fdic_institutions",
+    "fetch_nrc_operating_units",
+    "fetch_openfema_rows",
+    "fetch_socrata_rows",
     "normalize_col",
     "paginate_offset",
     "paginate_openfema",
     "parse_bis_csv_rows",
+    "parse_eurostat_jsonstat",
+    "period_to_iso_date",
+    "resolve_duckdb_bin",
     "sanitize_compliance_rows",
+    "utc_iso",
+    "write_manifest_and_audit",
+    "write_parquet_deduped",
     "write_records_jsonl",
 ]
