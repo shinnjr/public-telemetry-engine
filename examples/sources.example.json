@@ -1,0 +1,5 @@
+{
+  "output_dir": "./data/out",
+  "raw_vault_dir": "./data/raw_vault",
+  "collectors": ["global-bis-macro", "global-maritime-chokepoints", "public-socrata-permits"]
+}

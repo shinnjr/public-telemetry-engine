@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "public-telemetry-engine"
+version = "0.1.0"
+description = "Country-agnostic public telemetry collector registry, compressed raw archiving, PII sanitizer, and paginated Socrata/OpenFEMA/FDIC/BIS bulk adapters"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "All Rights Reserved" }
+
+[project.optional-dependencies]
+parquet = ["duckdb>=1.1", "zstandard>=0.23"]
+
+[project.scripts]
+public-telemetry = "public_telemetry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
